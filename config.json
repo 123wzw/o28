@@ -1,0 +1,42 @@
+{
+  "kafka": {
+    "bootstrapServers": "localhost:9093",
+    "topic": "ecommerce_orders",
+    "numPartitions": 24,
+    "replicationFactor": 1
+  },
+  "redis": {
+    "host": "localhost",
+    "port": 6379,
+    "db": 0,
+    "saltBuckets": 8
+  },
+  "flink": {
+    "jobManagerUrl": "localhost:8081",
+    "parallelism": 16,
+    "checkpointInterval": 30000,
+    "sourceParallelism": 16,
+    "aggParallelism": 16,
+    "sinkParallelism": 8,
+    "batchSize": 500,
+    "batchIntervalMs": 2000
+  },
+  "producer": {
+    "ordersPerSecond": 50000,
+    "durationMinutes": 60,
+    "numThreads": 20,
+    "batchSize": 200,
+    "lingerMs": 10,
+    "bufferMemoryBytes": 67108864,
+    "provinces": [
+      "北京", "上海", "广东", "江苏", "浙江", "山东", "四川", "河南",
+      "湖北", "湖南", "河北", "福建", "安徽", "辽宁", "陕西", "重庆",
+      "天津", "江西", "广西", "云南", "山西", "贵州", "黑龙江", "吉林",
+      "甘肃", "内蒙古", "新疆", "海南", "宁夏", "青海", "西藏"
+    ],
+    "categories": [
+      "手机数码", "电脑办公", "家用电器", "服装鞋包", "美妆个护",
+      "食品饮料", "母婴玩具", "家居家装", "运动户外", "图书音像"
+    ]
+  }
+}

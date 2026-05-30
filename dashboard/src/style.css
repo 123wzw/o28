@@ -1,0 +1,380 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  background: linear-gradient(135deg, #0c1929 0%, #1a2a4a 50%, #0c1929 100%);
+  color: #fff;
+}
+
+.dashboard-container {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-header {
+  text-align: center;
+  padding: 10px 0 20px;
+  position: relative;
+}
+
+.dashboard-header::before,
+.dashboard-header::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 20%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+}
+
+.dashboard-header::before {
+  left: 10%;
+}
+
+.dashboard-header::after {
+  right: 10%;
+}
+
+.dashboard-title {
+  font-size: 32px;
+  font-weight: bold;
+  background: linear-gradient(90deg, #00d4ff, #00ff88, #00d4ff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 3s linear infinite;
+  letter-spacing: 4px;
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.dashboard-time {
+  font-size: 14px;
+  color: #7aa2c7;
+  margin-top: 5px;
+}
+
+.dashboard-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-rows: auto 1fr 1fr auto;
+  gap: 15px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.stats-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(0, 255, 136, 0.05) 100%);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 8px;
+  padding: 15px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #00d4ff, #00ff88);
+}
+
+.stat-card:nth-child(2)::before {
+  background: linear-gradient(180deg, #ff6b6b, #ffa502);
+}
+
+.stat-card:nth-child(3)::before {
+  background: linear-gradient(180deg, #a855f7, #ec4899);
+}
+
+.stat-card:nth-child(4)::before {
+  background: linear-gradient(180deg, #22c55e, #10b981);
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #7aa2c7;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: bold;
+  color: #00d4ff;
+  font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.stat-card:nth-child(2) .stat-value {
+  color: #ff6b6b;
+}
+
+.stat-card:nth-child(3) .stat-value {
+  color: #a855f7;
+}
+
+.stat-card:nth-child(4) .stat-value {
+  color: #22c55e;
+}
+
+.stat-unit {
+  font-size: 14px;
+  color: #7aa2c7;
+  margin-left: 5px;
+}
+
+.stat-trend {
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.trend-up {
+  color: #22c55e;
+}
+
+.trend-down {
+  color: #ef4444;
+}
+
+.chart-panel {
+  background: rgba(16, 32, 58, 0.6);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 8px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  backdrop-filter: blur(10px);
+}
+
+.chart-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.chart-title {
+  font-size: 15px;
+  font-weight: bold;
+  color: #00d4ff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-title::before {
+  content: '';
+  width: 4px;
+  height: 16px;
+  background: linear-gradient(180deg, #00d4ff, #00ff88);
+  border-radius: 2px;
+}
+
+.chart-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  background: rgba(0, 212, 255, 0.2);
+  color: #00d4ff;
+  border-radius: 10px;
+}
+
+.chart-container {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.panel-map {
+  grid-row: 2 / 4;
+  grid-column: 2;
+}
+
+.panel-full-width {
+  grid-column: 1 / -1;
+  grid-row: 4;
+}
+
+.rank-list {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.rank-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  background: rgba(0, 212, 255, 0.05);
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.rank-item:hover {
+  background: rgba(0, 212, 255, 0.15);
+  transform: translateX(5px);
+}
+
+.rank-index {
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 4px;
+  margin-right: 10px;
+  background: rgba(0, 212, 255, 0.2);
+  color: #00d4ff;
+}
+
+.rank-item:nth-child(1) .rank-index {
+  background: linear-gradient(135deg, #ffd700, #ff8c00);
+  color: #fff;
+}
+
+.rank-item:nth-child(2) .rank-index {
+  background: linear-gradient(135deg, #c0c0c0, #808080);
+  color: #fff;
+}
+
+.rank-item:nth-child(3) .rank-index {
+  background: linear-gradient(135deg, #cd7f32, #8b4513);
+  color: #fff;
+}
+
+.rank-name {
+  flex: 1;
+  font-size: 13px;
+  color: #e0e6ed;
+}
+
+.rank-value {
+  font-size: 13px;
+  font-weight: bold;
+  color: #00ff88;
+  font-family: 'Consolas', monospace;
+}
+
+.rank-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(0, 212, 255, 0.3), transparent);
+  transition: width 0.5s ease;
+  z-index: -1;
+}
+
+.order-scroll {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.order-scroll-inner {
+  animation: scrollUp 20s linear infinite;
+}
+
+@keyframes scrollUp {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.order-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(0, 212, 255, 0.1);
+  font-size: 12px;
+}
+
+.order-id {
+  color: #00d4ff;
+  font-family: 'Consolas', monospace;
+}
+
+.order-amount {
+  color: #00ff88;
+  font-weight: bold;
+  text-align: right;
+}
+
+.order-province {
+  color: #7aa2c7;
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 212, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.3);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.5);
+}
+
+@media (max-width: 1400px) {
+  .dashboard-title {
+    font-size: 24px;
+  }
+  .stat-value {
+    font-size: 22px;
+  }
+}
